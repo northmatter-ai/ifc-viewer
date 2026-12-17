@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: That Open Engine docs
+    url: https://docs.thatopen.com
+    about: Questions about the underlying engine (components, fragments, web-ifc).

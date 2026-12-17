@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="Open IFC models in your browser. Free, open source, and your files never leave your device." />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <title>IFC Viewer</title>
+    <script>
+      // Apply the saved or system theme before first paint.
+      (function () {
+        try {
+          var t = localStorage.getItem("ifc-viewer-theme");
+          if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+          document.documentElement.dataset.theme = t;
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div class="app" id="app">
+      <header class="appnav">
+        <span class="appnav__name">IFC Viewer</span>
+        <nav class="appnav__sections" aria-label="Panels" id="nav"></nav>
+        <div class="appnav__right">
+          <button type="button" class="icon-btn" id="theme-toggle" aria-label="Switch to Navy theme"></button>
+          <button type="button" class="cta" id="open-btn" hidden>Add model</button>
+        </div>
+      </header>
+
+      <main class="workspace" id="workspace">
+        <aside class="panel panel--left" id="left-panel" aria-label="Model" hidden></aside>
+
+        <section class="viewport" id="viewport" aria-label="3D view">
+          <div class="viewport__canvas" id="canvas"></div>
+
+          <div class="progress" id="progress" role="status" aria-live="polite" hidden>
+            <div class="progress__bar"><span id="progress-fill"></span></div>
+            <div class="progress__text">
+              <span id="progress-label">Reading file</span>
+              <span class="progress__pct" id="progress-pct">0%</span>
+              <button type="button" class="link" id="progress-cancel">Cancel</button>
+            </div>
+          </div>
+
+          <div class="alert" id="alert" role="alert" hidden>
+            <span class="alert__icon" aria-hidden="true">!</span>
+            <div>
+              <p class="alert__title" id="alert-title">That file didn't open.</p>
+              <p class="alert__body" id="alert-body"></p>
+              <button type="button" class="link" id="alert-retry">Choose another file</button>
+            </div>
+            <button type="button" class="icon-btn alert__close" id="alert-close" aria-label="Dismiss"></button>
+          </div>
+
+          <div class="empty" id="empty">
+            <h1 class="display">Open an IFC model<span class="north-point">.</span></h1>
+            <p class="body">Drop a file here or choose one. It never leaves your device.</p>
+            <button type="button" class="cta" id="choose-btn">Choose file</button>
+          </div>
+
+          <div class="toolbar" id="toolbar" role="toolbar" aria-label="View tools" hidden></div>
+          <p class="tool-hint" id="tool-hint" hidden></p>
+        </section>
+
+        <aside class="panel panel--right" id="right-panel" aria-label="Properties" hidden></aside>
+      </main>
+
+      <div class="dropzone" id="dropzone" hidden>
+        <p class="display">Drop to open<span class="north-point">.</span></p>
+      </div>
+
+      <input type="file" id="file-input" accept=".ifc" multiple hidden />
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

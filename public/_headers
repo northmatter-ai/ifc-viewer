@@ -1,0 +1,6 @@
+# Netlify and Cloudflare Pages read this file.
+/*.wasm
+  Content-Type: application/wasm
+/wasm/*
+  Content-Type: application/wasm
+  Cache-Control: public, max-age=31536000, immutable

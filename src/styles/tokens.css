@@ -1,0 +1,68 @@
+/*
+ * NorthMatter Minimal design tokens (tokens.json).
+ * Two themes: Light (white surface) and Navy (dark).
+ */
+:root,
+[data-theme="light"] {
+  --surface: #ffffff;
+  --tint: #f4f6fa;
+  --ink: #182653;
+  --text: #222529;
+  --text-muted: #465175;
+  --text-faint: #9aa3b8;
+  --line: #e3e7ef;
+  --border: #d6dbe6;
+  --accent: #3468bd;
+  --signal: #b8541a;
+  --signal-bright: #f28c38;
+  --status-good: #3d7a4c;
+  --status-critical: #c2382b;
+  --cta: #111110;
+  --on-cta: #ffffff;
+  /* 3D scene */
+  --scene-bg: #ffffff;
+  --scene-grid: #d6dbe6;
+  --scene-select: #3468bd;
+  --overlay: rgba(255, 255, 255, 0.94);
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --surface: #182653;
+  --tint: #2a3c78;
+  --ink: #ffffff;
+  --text: #e8eaee;
+  --text-muted: #aab3cc;
+  --text-faint: #6b7aa6;
+  --line: #2c3b6b;
+  --border: #3a4a80;
+  --accent: #7dadef;
+  --signal: #f28c38;
+  --status-good: #7fc48a;
+  --status-critical: #ef7a6e;
+  --cta: #111110;
+  --on-cta: #ffffff;
+  --scene-bg: #182653;
+  --scene-grid: #2c3b6b;
+  --scene-select: #7dadef;
+  --overlay: rgba(24, 38, 83, 0.94);
+  color-scheme: dark;
+}
+
+:root {
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+
+  --space-half: 4px;
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 32px;
+  --space-4: 64px;
+  --space-5: 128px;
+
+  --radius-none: 0px;
+  --radius-sm: 4px;
+  --radius-pill: 9999px;
+
+  --fade: 200ms ease;
+}
