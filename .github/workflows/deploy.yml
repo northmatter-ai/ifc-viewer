@@ -29,7 +29,12 @@ jobs:
       - run: npm ci
 
       # typecheck + production build into dist/
+      # ANALYTICS_ID is an optional repository variable holding a GTM or GA4 ID
+      # (Settings → Secrets and variables → Actions → Variables).
+      # Unset = the site is built without analytics.
       - run: npm run build
+        env:
+          VITE_ANALYTICS_ID: ${{ vars.ANALYTICS_ID }}
 
       - uses: actions/configure-pages@v5
 

@@ -13,6 +13,9 @@ import { ClassesPanel } from "./ui/classes-panel";
 import { PropsPanel } from "./ui/props-panel";
 import { $, h, svg } from "./ui/dom";
 import { icons } from "./ui/icons";
+import { initAnalytics } from "./analytics";
+
+initAnalytics();
 
 // ---------- elements ----------
 const workspace = $("workspace");

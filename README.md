@@ -67,6 +67,18 @@ Import the repo. [`vercel.json`](vercel.json) sets the build command, the output
 
 Create a Pages project from the repo with build command `npm run build` and output directory `dist`. [`public/_headers`](public/_headers) is copied into `dist/` and sets the WASM MIME type.
 
+### Analytics (optional)
+
+Builds have **no analytics** unless you set an ID at build time. Either a Google Tag Manager container (`GTM-XXXXXXX`) or a Google Analytics 4 measurement ID (`G-XXXXXXXXXX`) works.
+
+| Where | How |
+| --- | --- |
+| Local build | Copy `.env.example` to `.env` and set `VITE_ANALYTICS_ID=GTM-XXXXXXX` |
+| GitHub Pages | **Settings → Secrets and variables → Actions → Variables**: add `ANALYTICS_ID` |
+| Netlify / Vercel / Cloudflare Pages | Add the environment variable `VITE_ANALYTICS_ID` in the project's build settings |
+
+When it's unset, no script is loaded and no request is made to Google. The app never pushes file names, model contents or properties to the `dataLayer`. With Tag Manager, keep it that way in the container: don't add triggers or variables that read page text (such as Click Text or DOM element variables), because the model tree and properties panel show file and element names. The ID ends up in the public build, so a repository *variable* is the right place for it, not a secret. If your audience is in the EU or UK, check whether you need a consent banner before enabling it.
+
 ### Any other static host
 
 Upload the contents of `dist/`. If your server doesn't already know `.wasm`, add the MIME type:
@@ -105,7 +117,7 @@ AddType application/wasm .wasm
 - **`src/ui/`**: plain TypeScript and DOM (no framework): tree, classes and properties panels.
 - **`src/styles/`**: design tokens and app styles.
 
-No file data is ever uploaded. The only network requests are for the app's own static assets: JS, CSS, fonts and `web-ifc.wasm`, all served from the same origin. There are no CDNs, analytics or third-party fonts.
+No file data is ever uploaded. By default, the only network requests are for the app's own static assets: JS, CSS, fonts and `web-ifc.wasm`, all served from the same origin. There are no CDNs or third-party fonts. Analytics is opt-in at build time (see [Analytics](#analytics-optional)) and never receives file names or model data.
 
 ### Why the WASM file is in `public/`
 

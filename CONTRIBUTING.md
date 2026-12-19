@@ -4,7 +4,7 @@ Thanks for helping improve IFC Viewer. Bug reports, fixes, new tools and documen
 
 ## Ground rules
 
-- **Privacy first.** Files must never leave the browser. Don't add analytics, remote fonts, CDNs or any request that sends model data anywhere.
+- **Privacy first.** Files must never leave the browser. Don't add remote fonts, CDNs or any request that sends model data anywhere. Analytics stays opt-in through `VITE_ANALYTICS_ID` (off when unset), and the app must never push file names, model contents or properties to the `dataLayer`.
 - **Static only.** The app must keep building to plain static files that run on any host. No server code.
 - **Keep the UI quiet.** The interface follows a minimal design system: one primary button per view, space instead of boxes, no shadows or gradients. Colours, type and spacing come from the tokens in `src/styles/tokens.css`. Please reuse them rather than adding new values.
 

@@ -6,3 +6,6 @@ public/wasm/
 .vscode/*
 !.vscode/extensions.json
 *.local
+.env
+.env.*
+!.env.example
